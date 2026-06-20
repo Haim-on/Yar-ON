@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Gen-App</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+@keyframes scan{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes pop{0%{transform:scale(0.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center}
+.screen{width:100vw;height:100dvh;max-width:430px;position:relative;background:#000;overflow:hidden}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,200,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.04) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,200,255,0.6),transparent);animation:scan 3s linear infinite;pointer-events:none}
+#s1{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;cursor:pointer}
+.center-ring{position:relative;width:200px;height:200px;margin-bottom:40px}
+.ring{position:absolute;border-radius:50%}
+.ring1{inset:0;border:1px solid rgba(0,200,255,0.15);animation:spin 8s linear infinite}
+.ring2{inset:12px;border:1px solid rgba(0,200,255,0.25);animation:spin 5s linear infinite reverse}
+.ring3{inset:24px;border:2px solid transparent;border-top-color:rgba(0,200,255,0.8);animation:spin 2s linear infinite}
+.corner{position:absolute;width:20px;height:20px;border-color:rgba(0,200,255,0.9)}
+.c-tl{top:0;left:0;border-top:2px solid;border-left:2px solid}
+.c-tr{top:0;right:0;border-top:2px solid;border-right:2px solid}
+.c-bl{bottom:0;left:0;border-bottom:2px solid;border-left:2px solid}
+.c-br{bottom:0;right:0;border-bottom:2px solid;border-right:2px solid}
+.face-icon{position:absolute;inset:36px;display:flex;align-items:center;justify-content:center;font-size:72px}
+.enter-text{font-family:'Orbitron',monospace;font-size:26px;font-weight:900;color:#fff;letter-spacing:3px}
+.enter-sub{font-family:'Share Tech Mono',monospace;font-size:13px;color:rgba(0,200,255,0.6);letter-spacing:4px;margin-top:10px;animation:blink 1.5s infinite}
+.hud-line{position:absolute;bottom:48px;display:flex;gap:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(0,200,255,0.3)}
+.dot.active{background:rgba(0,200,255,0.9)}
+#s2{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:#000;padding:2.5rem}
+.q-top{font-family:'Share Tech Mono',monospace;font-size:12px;color:rgba(0,200,255,0.5);letter-spacing:3px;margin-bottom:20px;text-align:center}
+.q-main{font-family:'Orbitron',monospace;font-size:22px;font-weight:700;color:#fff;text-align:center;line-height:1.5;margin-bottom:48px;unicode-bidi:plaintext}
+.btn-grid{display:flex;gap:24px;width:100%}
+.vbtn{flex:1;height:160px;border-radius:24px;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden;transition:transform 0.12s;background:#000}
+.vbtn:active{transform:scale(0.93)}
+.vbtn-g{border:1.5px solid #00e676}
+.vbtn-r{border:1.5px solid #ff1744}
+.vbtn-icon{font-size:58px;line-height:1}
+.vbtn-label{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:2px}
+.vbtn-g .vbtn-label{color:#00e676}
+.vbtn-r .vbtn-label{color:#ff1744}
+.corner2{position:absolute;width:14px;height:14px;pointer-events:none}
+.vbtn-g .corner2{border-color:rgba(0,230,118,0.7)}
+.vbtn-r .corner2{border-color:rgba(255,23,68,0.7)}
+.c2-tl{top:10px;left:10px;border-top:1.5px solid;border-left:1.5px solid}
+.c2-tr{top:10px;right:10px;border-top:1.5px solid;border-right:1.5px solid}
+.c2-bl{bottom:10px;left:10px;border-bottom:1.5px solid;border-left:1.5px solid}
+.c2-br{bottom:10px;right:10px;border-bottom:1.5px solid;border-right:1.5px solid}
+#s3{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.res-icon{font-size:120px;animation:pop 0.3s ease-out}
+.res-label{font-family:'Orbitron',monospace;font-size:38px;font-weight:900;color:#fff;margin-top:28px;letter-spacing:3px;text-align:center;unicode-bidi:plaintext}
+.res-sub{font-family:'Share Tech Mono',monospace;font-size:13px;color:rgba(255,255,255,0.45);letter-spacing:3px;margin-top:12px;text-align:center}
+#backBtn{margin-top:60px;border-radius:999px;padding:16px 52px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Orbitron',monospace;letter-spacing:2px;background:transparent}
+</style>
+</head>
+<body>
+<div class="screen">
+
+<div id="s1" onclick="go2()">
+  <div class="grid-bg"></div>
+  <div class="scan-line"></div>
+  <div class="center-ring">
+    <div class="ring ring1"></div><div class="ring ring2"></div><div class="ring ring3"></div>
+    <div class="corner c-tl"></div><div class="corner c-tr"></div>
+    <div class="corner c-bl"></div><div class="corner c-br"></div>
+    <div class="face-icon">&#x1FA96;</div>
+  </div>
+  <div class="enter-text">GEN-APP</div>
+  <div class="enter-sub">TAP TO ENTER</div>
+  <div class="hud-line">
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+</div>
+
+<div id="s2">
+  <div class="grid-bg"></div>
+  <div class="scan-line"></div>
+  <div class="q-top">// QUESTION //</div>
+  <div class="q-main">&#x05DE;&#x05D4; &#x05D0;&#x05EA;&#x05DD; &#x05D7;&#x05D5;&#x05E9;&#x05D1;&#x05D9;&#x05DD;?<br>&#x05D0;&#x05DE;&#x05EA; &#x05D0;&#x05D5; &#x05E9;&#x05E7;&#x05E8;?</div>
+  <div class="btn-grid">
+    <button class="vbtn vbtn-g" onclick="vote('green')">
+      <div class="corner2 c2-tl"></div><div class="corner2 c2-tr"></div>
+      <div class="corner2 c2-bl"></div><div class="corner2 c2-br"></div>
+      <div class="vbtn-icon">&#x2705;</div>
+      <div class="vbtn-label">&#x05D0;&#x05DE;&#x05EA;</div>
+    </button>
+    <button class="vbtn vbtn-r" onclick="vote('red')">
+      <div class="corner2 c2-tl"></div><div class="corner2 c2-tr"></div>
+      <div class="corner2 c2-bl"></div><div class="corner2 c2-br"></div>
+      <div class="vbtn-icon">&#x274C;</div>
+      <div class="vbtn-label">&#x05E9;&#x05E7;&#x05E8;</div>
+    </button>
+  </div>
+</div>
+
+<div id="s3">
+  <div class="grid-bg"></div>
+  <div class="scan-line"></div>
+  <div class="res-icon" id="resIcon"></div>
+  <div class="res-label" id="resLabel"></div>
+  <div class="res-sub" id="resSub"></div>
+  <button id="backBtn" onclick="goBack()">BACK</button>
+</div>
+
+</div>
+<script>
+function go2(){show('s2')}
+function vote(c){
+  var s3=document.getElementById('s3');
+  var btn=document.getElementById('backBtn');
+  if(c==='green'){
+    s3.style.background='#001a0a';
+    btn.style.color='#00e676';
+    btn.style.border='2px solid #00e676';
+    document.getElementById('resIcon').textContent='\u2705';
+    document.getElementById('resLabel').textContent='\u05D0\u05DE\u05EA!';
+    document.getElementById('resSub').textContent='// CONFIRMED //';
+  } else {
+    s3.style.background='#1a0005';
+    btn.style.color='#ff1744';
+    btn.style.border='2px solid #ff1744';
+    document.getElementById('resIcon').textContent='\u274C';
+    document.getElementById('resLabel').textContent='\u05E9\u05E7\u05E8!';
+    document.getElementById('resSub').textContent='// DENIED //';
+  }
+  show('s3');
+}
+function goBack(){show('s1')}
+function show(id){
+  ['s1','s2','s3'].forEach(function(s){
+    document.getElementById(s).style.display=s===id?'flex':'none';
+  });
+}
+</script>
+</body>
+</html>
